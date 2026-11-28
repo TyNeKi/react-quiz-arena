@@ -14,7 +14,7 @@ P4: A, because "A string of HTML" is index 0 while index 1 is right, so points s
 P5: B, because the Next button only renders after answer is set in state, so nextRef.current is still null right after dispatch inside the option click handler.
 P6: B, because when status becomes finished, App stops rendering Timer and React runs useEffect's cleanup function, calling clearInterval(id).
 P7: B, because StrictMode mounts, cleans up, and re-mounts effects in dev, and without clearInterval in cleanup, old intervals keep running so 2 seconds drop per real second after refresh and Start.
-P8:
+P8: B, because each call to useLocalStorage creates its own separate useState hook instance inside that component rather than sharing state automatically.
 P9:
 P10:
 
