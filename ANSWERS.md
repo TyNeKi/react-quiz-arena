@@ -41,3 +41,5 @@ How to fix it: Create a new array using the spread operator (setBadges([...badge
 Bug 5:What goes wrong: A stray 0 renders on the screen before any badges are earned.
 Where the bug is: In PlayerCard's JSX in src/bughunt/PlayerCard.jsx, using {badges.length && ...} when badges.length is 0 evaluates 0 && ... to 0 (since 0 is falsy in JavaScript, and React renders the number 0 into the DOM).
 How to fix it: Use an explicit boolean comparison on the left side of &&, such as {badges.length > 0 && ...}.
+
+## Part D · Challenges
