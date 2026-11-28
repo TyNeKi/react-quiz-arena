@@ -51,12 +51,12 @@ function App() {
             <Message text="Could not load the questions." />
           )}
           {status === 'ready' && (
-            <StartScreen
-              count={questions.length}
-              scores={scores}
-              dispatch={dispatch}
-            />
-          )}
+          <StartScreen
+            questions={questions}
+            scores={scores}
+            dispatch={dispatch}
+          />
+        )}
           {status === 'active' && (
             <>
               <Timer secondsLeft={secondsLeft} dispatch={dispatch} />
