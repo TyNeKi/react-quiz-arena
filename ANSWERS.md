@@ -21,8 +21,23 @@ P10: B, because moving Header outside SettingsContext means useContext(SettingsC
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
-Bug 2:
-Bug 3:
-Bug 4:
-Bug 5:
+Bug 1: What goes wrong: The page goes blank because React throws a "too many re-renders" error in the Console.
+Where the bug is: In PlayerCard on the onClick handler (onClick={giveBonus()}), which calls giveBonus() immediately during render instead of passing the function reference.
+How to fix it: Pass the function reference without parentheses (onClick={giveBonus}) so it only runs when the button is clicked.
+
+Bug 2:What goes wrong: Typing in the player name input causes the input box to lose focus after each keystroke.
+Where the bug is: NameField is declared inside PlayerCard (and flagged by npm run lint), so a brand-new component type is created on every render and React unmounts and recreates the <input> instead of keeping focus.
+How to fix it: Move function NameField above export default function PlayerCard and pass name and setName as props.
+
+Bug 3:What goes wrong: Clicking the bonus button increases xp by only 1 instead of 5 even though the loop runs 5 times.
+Where the bug is: Inside giveBonus in src/bughunt/PlayerCard.jsx, calling setXp(xp + 1) in a loop reads the stale xp snapshot from the current render on every iteration, so each call queues setXp(staleXp + 1) and overwrites the same value.
+How to fix it: Use an updater function setXp((x) => x + 1) inside the loop so each update receives the latest queued state value.
+Code check in src/bughunt/PlayerCard.jsx
+
+Bug 4:What goes wrong: Earned badges appear late or don't trigger a timely re-render because the array is mutated in place rather than replaced.
+Where the bug is: Inside earnBadge in src/bughunt/PlayerCard.jsx, calling badges.push(...) mutates the existing badges array reference instead of creating a new array, so Object.is / === sees the same array reference and React does not treat the state as changed.
+How to fix it: Create a new array using the spread operator (setBadges([...badges, 'Starter'])) instead of mutating badges with .push().
+
+Bug 5:What goes wrong: A stray 0 renders on the screen before any badges are earned.
+Where the bug is: In PlayerCard's JSX in src/bughunt/PlayerCard.jsx, using {badges.length && ...} when badges.length is 0 evaluates 0 && ... to 0 (since 0 is falsy in JavaScript, and React renders the number 0 into the DOM).
+How to fix it: Use an explicit boolean comparison on the left side of &&, such as {badges.length > 0 && ...}.
