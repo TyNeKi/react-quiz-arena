@@ -16,7 +16,7 @@ P6: B, because when status becomes finished, App stops rendering Timer and React
 P7: B, because StrictMode mounts, cleans up, and re-mounts effects in dev, and without clearInterval in cleanup, old intervals keep running so 2 seconds drop per real second after refresh and Start.
 P8: B, because each call to useLocalStorage creates its own separate useState hook instance inside that component rather than sharing state automatically.
 P9: B, because typing in the name input updates state in FinishScreen, causing re-renders (including StrictMode double-renders) that re-run the top-level sort and log "sorting" multiple times.
-P10:
+P10: B, because moving Header outside SettingsContext means useContext(SettingsContext) reads the default value (null) instead of the provider object, so destructuring { difficulty } throws a TypeError and blanks the page.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
